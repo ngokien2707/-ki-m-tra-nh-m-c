@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      /* Reset cơ bản */
+      * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+      body {
+        margin: 20px;
+        background-color: #f4f4f4;
+      }
+      .container {
+        display: flex;
+        gap: 20px;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      /* Khu vực Form bên trái */
+      .form-container {
+        flex: 1;
+        background: white;
+        padding: 20px;
+        border: 1px solid #ccc;
+      }
+      .form-group {
+        margin-bottom: 15px;
+      }
+      .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+      .form-group input,
+      .form-group select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+      }
+      button {
+        cursor: pointer;
+        padding: 10px 15px;
+        background: #333;
+        color: white;
+        border: none;
+      }
+      button:hover {
+        background: #555;
+      }
+
+      /* Khu vực Bảng bên phải */
+      .list-container {
+        flex: 2;
+        background: white;
+        padding: 20px;
+        border: 1px solid #ccc;
+      }
+      .filter-group {
+        margin-bottom: 15px;
+        display: flex;
+        gap: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      table,
+      th,
+      td {
+        border: 1px solid #ddd;
+      }
+      th,
+      td {
+        padding: 10px;
+        text-align: left;
+      }
+      th {
+        background-color: #eee;
+      }
+
+      /* Trạng thái đặc biệt */
+      .priority-high {
+        color: red;
+        font-weight: bold;
+      }
+      .even-row {
+        background-color: #fafafa;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="form-container">
+        <h3>Tạo bệnh nhân</h3>
+        <div class="form-group">
+          <label>Tên bệnh nhân:</label>
+          <input type="text" id="patientName" />
+        </div>
+        <div class="form-group">
+          <label>Số điện thoại:</label>
+          <input type="text" id="patientPhone" />
+        </div>
+        <div class="form-group">
+          <label>Huyết áp:</label>
+          <input type="number" id="blood-pressure" />
+        </div>
+        <button id="btnRegister" onclick="addPatient()">Thêm</button>
+      </div>
+
+      <div class="list-container">
+        <h3>Danh sách chờ khám</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Tên bệnh nhân</th>
+              <th>SĐT</th>
+              <th>Huyết áp (mmHg)</th>
+              <th>Đánh giá</th>
+            </tr>
+          </thead>
+          <tbody id="listPatient">
+            <!-- <tr>
+              <td>1</td>
+              <td>Lê Văn A</td>
+              <td>0878767651</td>
+              <td>140</td>
+              <td>Huyết áp cao</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Lê Văn B</td>
+              <td>0878717651</td>
+              <td>80</td>
+              <td>Huyết áp thấp</td>
+            </tr> -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
